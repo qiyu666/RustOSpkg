@@ -1,0 +1,71 @@
+{
+  "name": "basics",
+  "version": "1.0.0",
+  "description": "basic commands: ls pwd echo cat mkdir rm cp mv touch whoami date clear uname hostname ps kill",
+  "files": [
+    {
+      "src": "b/basics/ls",
+      "dst": "bin/ls"
+    },
+    {
+      "src": "b/basics/pwd",
+      "dst": "bin/pwd"
+    },
+    {
+      "src": "b/basics/echo",
+      "dst": "bin/echo"
+    },
+    {
+      "src": "b/basics/cat",
+      "dst": "bin/cat"
+    },
+    {
+      "src": "b/basics/mkdir",
+      "dst": "bin/mkdir"
+    },
+    {
+      "src": "b/basics/rm",
+      "dst": "bin/rm"
+    },
+    {
+      "src": "b/basics/cp",
+      "dst": "bin/cp"
+    },
+    {
+      "src": "b/basics/mv",
+      "dst": "bin/mv"
+    },
+    {
+      "src": "b/basics/touch",
+      "dst": "bin/touch"
+    },
+    {
+      "src": "b/basics/whoami",
+      "dst": "bin/whoami"
+    },
+    {
+      "src": "b/basics/date",
+      "dst": "bin/date"
+    },
+    {
+      "src": "b/basics/clear",
+      "dst": "bin/clear"
+    },
+    {
+      "src": "b/basics/uname",
+      "dst": "bin/uname"
+    },
+    {
+      "src": "b/basics/hostname",
+      "dst": "bin/hostname"
+    },
+    {
+      "src": "b/basics/ps",
+      "dst": "bin/ps"
+    },
+    {
+      "src": "b/basics/kill",
+      "dst": "bin/kill"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "coreutils",
+  "version": "1.0.0",
+  "description": "basic demo utilities",
+  "files": [
+    {
+      "src": "c/coreutils/cu",
+      "dst": "bin/cu",
+      "mode": 755
+    }
+  ]
+}

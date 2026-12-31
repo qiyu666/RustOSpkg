@@ -5,6 +5,10 @@
      (效果等同 python3 -m http.server 的 autoindex: "Index of /..." 三列表格)
 
 不写死任何目录/包名: 每次运行都重新扫描.
+布局: 包按首字母分类, 36 个夹 a-z + 0-9:
+  <首字母>/<包名>.rub   清单
+  <首字母>/<包名>/...   载荷 (与清单 files[].src 一致)
+生成器保证 36 个首字母夹都存在 (空夹放 .gitkeep), 新包按 name[0] 归位.
 用法:
   python3 gen-index.py            # 在脚本所在目录
   RUBPKG_REPO=/path/to/repo python3 /anywhere/gen-index.py
@@ -17,14 +21,25 @@ import os
 import time
 
 
+FIRST_CHARS = [chr(c) for c in range(ord("a"), ord("z") + 1)] + [str(d) for d in range(10)]
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     repo = os.environ.get("RUBPKG_REPO", here)
     repo = os.path.abspath(repo)
 
-    # ---------- 1) index.json (machine index, 只扫根目录 *.rub) ----------
+    # 保证 36 个首字母夹存在 (a-z + 0-9), 空夹放 .gitkeep
+    for fc in FIRST_CHARS:
+        d = os.path.join(repo, fc)
+        os.makedirs(d, exist_ok=True)
+        if not os.listdir(d):
+            with open(os.path.join(d, ".gitkeep"), "w") as fh:
+                fh.write("")
+
+    # ---------- 1) index.json (machine index, 扫 <首字母>/*.rub, 不写死包名) ----------
     entries = []
-    for f in sorted(glob.glob(os.path.join(repo, "*.rub"))):
+    for f in sorted(glob.glob(os.path.join(repo, "[a-z0-9]", "*.rub"))):
         with open(f, "r", encoding="utf-8") as fh:
             d = json.load(fh)
         entries.append(
@@ -33,7 +48,7 @@ def main():
                 "version": d.get("version", "0.0.0"),
                 "description": d.get("description", ""),
                 "depends": d.get("depends", []),
-                "manifest": os.path.basename(f),
+                "manifest": os.path.relpath(f, repo),
                 "files": d.get("files", []),
             }
         )

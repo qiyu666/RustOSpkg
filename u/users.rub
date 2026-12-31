@@ -1,0 +1,15 @@
+{
+  "name": "users",
+  "version": "1.0.0",
+  "description": "user system: sudo, id + /etc/rustos user database",
+  "files": [
+    {
+      "src": "u/users/sudo",
+      "dst": "bin/sudo"
+    },
+    {
+      "src": "u/users/id",
+      "dst": "bin/id"
+    }
+  ]
+}

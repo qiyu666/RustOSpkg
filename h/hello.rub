@@ -1,0 +1,15 @@
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "hello world demo package",
+  "depends": [
+    "coreutils"
+  ],
+  "files": [
+    {
+      "src": "h/hello/hello",
+      "dst": "bin/hello",
+      "mode": 755
+    }
+  ]
+}

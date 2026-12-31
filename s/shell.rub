@@ -1,0 +1,19 @@
+{
+  "name": "shell",
+  "version": "1.0.0",
+  "description": "RustOS shell: rsh, boot, rustos launcher",
+  "files": [
+    {
+      "src": "s/shell/rsh",
+      "dst": "bin/rsh"
+    },
+    {
+      "src": "s/shell/boot",
+      "dst": "bin/boot"
+    },
+    {
+      "src": "s/shell/rustos",
+      "dst": "bin/rustos"
+    }
+  ]
+}

@@ -1,9 +1,0 @@
-{
-  "name": "ssh",
-  "version": "1.0.0",
-  "description": "toy ssh: server setup (port + password) and client (ssh -p port host) with full remote rsh sessions",
-  "depends": ["coreutils"],
-  "files": [
-    { "src": "pkgs/ssh/ssh", "dst": "bin/ssh", "mode": 755 }
-  ]
-}
