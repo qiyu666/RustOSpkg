@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "coreutils 1.0.0 (RustOS demo utilities)"

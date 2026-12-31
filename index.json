@@ -1,0 +1,165 @@
+{
+  "repo": "qiyu666/RustOSpkg",
+  "branch": "main",
+  "generated": "2026-12-31T09:38:58Z",
+  "count": 6,
+  "packages": [
+    {
+      "name": "basics",
+      "version": "1.0.0",
+      "description": "basic commands: ls pwd echo cat mkdir rm cp mv touch whoami date clear uname hostname ps kill",
+      "depends": [],
+      "manifest": "basics.rub",
+      "files": [
+        {
+          "src": "pkgs/basics/ls",
+          "dst": "bin/ls"
+        },
+        {
+          "src": "pkgs/basics/pwd",
+          "dst": "bin/pwd"
+        },
+        {
+          "src": "pkgs/basics/echo",
+          "dst": "bin/echo"
+        },
+        {
+          "src": "pkgs/basics/cat",
+          "dst": "bin/cat"
+        },
+        {
+          "src": "pkgs/basics/mkdir",
+          "dst": "bin/mkdir"
+        },
+        {
+          "src": "pkgs/basics/rm",
+          "dst": "bin/rm"
+        },
+        {
+          "src": "pkgs/basics/cp",
+          "dst": "bin/cp"
+        },
+        {
+          "src": "pkgs/basics/mv",
+          "dst": "bin/mv"
+        },
+        {
+          "src": "pkgs/basics/touch",
+          "dst": "bin/touch"
+        },
+        {
+          "src": "pkgs/basics/whoami",
+          "dst": "bin/whoami"
+        },
+        {
+          "src": "pkgs/basics/date",
+          "dst": "bin/date"
+        },
+        {
+          "src": "pkgs/basics/clear",
+          "dst": "bin/clear"
+        },
+        {
+          "src": "pkgs/basics/uname",
+          "dst": "bin/uname"
+        },
+        {
+          "src": "pkgs/basics/hostname",
+          "dst": "bin/hostname"
+        },
+        {
+          "src": "pkgs/basics/ps",
+          "dst": "bin/ps"
+        },
+        {
+          "src": "pkgs/basics/kill",
+          "dst": "bin/kill"
+        }
+      ]
+    },
+    {
+      "name": "coreutils",
+      "version": "1.0.0",
+      "description": "basic demo utilities",
+      "depends": [],
+      "manifest": "coreutils.rub",
+      "files": [
+        {
+          "src": "pkgs/coreutils/cu",
+          "dst": "bin/cu",
+          "mode": 755
+        }
+      ]
+    },
+    {
+      "name": "hello",
+      "version": "1.0.0",
+      "description": "hello world demo package",
+      "depends": [
+        "coreutils"
+      ],
+      "manifest": "hello.rub",
+      "files": [
+        {
+          "src": "pkgs/hello/hello",
+          "dst": "bin/hello",
+          "mode": 755
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "version": "1.0.0",
+      "description": "RustOS shell: rsh, boot, rustos launcher",
+      "depends": [],
+      "manifest": "shell.rub",
+      "files": [
+        {
+          "src": "pkgs/shell/rsh",
+          "dst": "bin/rsh"
+        },
+        {
+          "src": "pkgs/shell/boot",
+          "dst": "bin/boot"
+        },
+        {
+          "src": "pkgs/shell/rustos",
+          "dst": "bin/rustos"
+        }
+      ]
+    },
+    {
+      "name": "ssh",
+      "version": "1.0.0",
+      "description": "toy ssh: server setup (port + password) and client (ssh -p port host) with full remote rsh sessions",
+      "depends": [
+        "coreutils"
+      ],
+      "manifest": "ssh.rub",
+      "files": [
+        {
+          "src": "pkgs/ssh/ssh",
+          "dst": "bin/ssh",
+          "mode": 755
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "version": "1.0.0",
+      "description": "user system: sudo, id + /etc/rustos user database",
+      "depends": [],
+      "manifest": "users.rub",
+      "files": [
+        {
+          "src": "pkgs/users/sudo",
+          "dst": "bin/sudo"
+        },
+        {
+          "src": "pkgs/users/id",
+          "dst": "bin/id"
+        }
+      ]
+    }
+  ]
+}
