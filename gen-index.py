@@ -69,16 +69,24 @@ def main():
         return time.strftime("%d-%b-%Y %H:%M", time.localtime(os.path.getmtime(path)))
 
     STYLE = (
-        "body{font-family:monospace,monospace;background:#fff;color:#000;margin:10px}"
+        "body{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#000;margin:10px;font-size:15px}"
         "a{color:#0000ee;text-decoration:underline}"
-        "h1{font-size:1.1em;margin:0.4em 0}"
-        "table{border-collapse:collapse}"
-        "td{padding:0 18px 0 0;white-space:nowrap}"
+        "h1{font-size:1.05em;margin:.4em 0}"
+        "table{border-collapse:collapse;max-width:100%}"
+        "td{padding:4px 16px 4px 0;white-space:nowrap}"
+        "td.d{text-align:right}"
+        "@media(max-width:600px){"
+        "body{font-size:14px;margin:6px}"
+        "h1{font-size:1em}"
+        "td{padding:6px 8px 6px 0}"
+        "td.d{display:none}"
+        "}"
     )
 
     def page(rel, rows_html, title_disp):
         return (
             "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<title>Index of " + title_disp + "</title>\n"
             "<style>" + STYLE + "</style>\n</head>\n<body>\n"
             "<h1>Index of " + title_disp + "</h1>\n"
@@ -94,17 +102,17 @@ def main():
         disp = "/" + (rel + "/" if rel else "")
         rows = []
         if rel:
-            rows.append("<tr><td><a href=\"../\">..</a></td><td></td><td></td></tr>")
+            rows.append("<tr><td><a href=\"../\">..</a></td><td class=\"d\"></td><td></td></tr>")
         for d in dirnames:
             p = os.path.join(dirpath, d)
             rows.append(
-                "<tr><td><a href=\"%s/\">%s/</a></td><td>%s</td><td>-</td></tr>"
+                "<tr><td><a href=\"%s/\">%s/</a></td><td class=\"d\">%s</td><td>-</td></tr>"
                 % (d, d, fmt_ts(p))
             )
         for f in sorted(filenames):
             p = os.path.join(dirpath, f)
             rows.append(
-                "<tr><td><a href=\"%s\">%s</a></td><td>%s</td><td>%d</td></tr>"
+                "<tr><td><a href=\"%s\">%s</a></td><td class=\"d\">%s</td><td>%d</td></tr>"
                 % (f, f, fmt_ts(p), os.path.getsize(p))
             )
         with open(os.path.join(dirpath, "index.html"), "w", encoding="utf-8") as fh:
