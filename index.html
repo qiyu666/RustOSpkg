@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RustOSpkg - RustOS 软件包仓库</title>
+<style>
+ body{font-family:system-ui,-apple-system,sans-serif;margin:2rem auto;max-width:52rem;padding:0 1rem;color:#222;line-height:1.5}
+ h1{border-bottom:2px solid #3b6bc4;padding-bottom:.5rem;margin-bottom:.3rem}
+ table{border-collapse:collapse;width:100%;margin-top:1rem}
+ th,td{border:1px solid #ccc;padding:.45rem .6rem;text-align:left;vertical-align:top}
+ th{background:#f0f2f8}
+ .mono,code{font-family:ui-monospace,Menlo,monospace}
+ a{color:#06c}
+ .meta{color:#666;font-size:.9rem}
+ footer{margin-top:2rem;color:#888;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>RustOSpkg <span class="meta">· RustOS 软件包仓库</span></h1>
+<p class="meta">共 6 个包 · 索引生成于 2026-12-31T09:41:49Z (UTC)<br>
+机器可读索引: <a href="index.json">index.json</a> · 终端用法: <code>rub update</code> / <code>rub upgrade</code></p>
+<table>
+<tr><th>包名</th><th>版本</th><th>说明</th><th>依赖</th><th>文件数</th></tr>
+<tr><td><a href='basics.rub'><b>basics</b></a></td><td class='mono'>1.0.0</td><td>basic commands: ls pwd echo cat mkdir rm cp mv touch whoami date clear uname hostname ps kill</td><td class='mono'>-</td><td>16</td></tr>
+<tr><td><a href='coreutils.rub'><b>coreutils</b></a></td><td class='mono'>1.0.0</td><td>basic demo utilities</td><td class='mono'>-</td><td>1</td></tr>
+<tr><td><a href='hello.rub'><b>hello</b></a></td><td class='mono'>1.0.0</td><td>hello world demo package</td><td class='mono'>coreutils</td><td>1</td></tr>
+<tr><td><a href='shell.rub'><b>shell</b></a></td><td class='mono'>1.0.0</td><td>RustOS shell: rsh, boot, rustos launcher</td><td class='mono'>-</td><td>3</td></tr>
+<tr><td><a href='ssh.rub'><b>ssh</b></a></td><td class='mono'>1.0.0</td><td>toy ssh: server setup (port + password) and client (ssh -p port host) with full remote rsh sessions</td><td class='mono'>coreutils</td><td>1</td></tr>
+<tr><td><a href='users.rub'><b>users</b></a></td><td class='mono'>1.0.0</td><td>user system: sudo, id + /etc/rustos user database</td><td class='mono'>-</td><td>2</td></tr>
+</table>
+<footer>更新: 放入/修改 <code>*.rub</code> 与 <code>pkgs/</code> 载荷后, 运行 <code>python3 gen-index.py</code> 重新生成本页与 index.json, 再提交推送.</footer>
+</body>
+</html>

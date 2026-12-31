@@ -13,6 +13,7 @@ import glob
 import html
 import json
 import os
+import string
 
 
 def main():
@@ -62,7 +63,8 @@ def main():
             )
         )
 
-    page = """<!DOCTYPE html>
+    tmpl = string.Template(
+        """<!DOCTYPE html>
 <html lang="zh">
 <head>
 <meta charset="utf-8">
@@ -82,19 +84,21 @@ def main():
 </head>
 <body>
 <h1>RustOSpkg <span class="meta">· RustOS 软件包仓库</span></h1>
-<p class="meta">共 %d 个包 · 索引生成于 %s (UTC)<br>
+<p class="meta">共 $count 个包 · 索引生成于 $generated (UTC)<br>
 机器可读索引: <a href="index.json">index.json</a> · 终端用法: <code>rub update</code> / <code>rub upgrade</code></p>
 <table>
 <tr><th>包名</th><th>版本</th><th>说明</th><th>依赖</th><th>文件数</th></tr>
-%s
+$rows
 </table>
 <footer>更新: 放入/修改 <code>*.rub</code> 与 <code>pkgs/</code> 载荷后, 运行 <code>python3 gen-index.py</code> 重新生成本页与 index.json, 再提交推送.</footer>
 </body>
 </html>
-""" % (
-        index["count"],
-        index["generated"],
-        "\n".join(rows),
+"""
+    )
+    page = tmpl.substitute(
+        count=str(index["count"]),
+        generated=index["generated"],
+        rows="\n".join(rows),
     )
     with open(os.path.join(repo, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
