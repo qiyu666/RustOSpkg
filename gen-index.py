@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
-"""RustOSpkg 索引生成器: 扫描本目录 *.rub, 生成 index.json + index.html.
+"""RustOSpkg 索引生成器:
+  1) 扫描根目录 *.rub, 生成机器索引 index.json (rub update 用)
+  2) 遍历整棵目录树, 给每个目录生成 http.server 风格的目录列表页 index.html
+     (效果等同 python3 -m http.server 的 autoindex: "Index of /..." 三列表格)
 
+不写死任何目录/包名: 每次运行都重新扫描.
 用法:
-  python3 gen-index.py            # 在脚本所在目录生成
-  RUBPKG_REPO=/path/to/repo python3 /anywhere/gen-index.py   # 指定仓库目录
-
-不写死任何包名/包数: 每次运行都重新扫描 *.rub.
-添加或修改 .rub 后, 重跑本脚本再提交即可.
+  python3 gen-index.py            # 在脚本所在目录
+  RUBPKG_REPO=/path/to/repo python3 /anywhere/gen-index.py
+添加/修改 .rub 与 pkgs/ 后, 重跑本脚本再提交推送即可.
 """
 import datetime
 import glob
-import html
 import json
 import os
-import string
+import time
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     repo = os.environ.get("RUBPKG_REPO", here)
+    repo = os.path.abspath(repo)
 
+    # ---------- 1) index.json (machine index, 只扫根目录 *.rub) ----------
     entries = []
     for f in sorted(glob.glob(os.path.join(repo, "*.rub"))):
         with open(f, "r", encoding="utf-8") as fh:
@@ -34,7 +37,6 @@ def main():
                 "files": d.get("files", []),
             }
         )
-
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     index = {
         "repo": "qiyu666/RustOSpkg",
@@ -47,63 +49,57 @@ def main():
         json.dump(index, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
 
-    rows = []
-    for p in index["packages"]:
-        deps = ", ".join(p["depends"]) or "-"
-        rows.append(
-            "<tr><td><a href='%s'><b>%s</b></a></td><td class='mono'>%s</td>"
-            "<td>%s</td><td class='mono'>%s</td><td>%d</td></tr>"
-            % (
-                p["manifest"],
-                html.escape(p["name"]),
-                html.escape(p["version"]),
-                html.escape(p["description"]),
-                html.escape(deps),
-                len(p["files"]),
-            )
+    # ---------- 2) 每个目录的 autoindex 页 ----------
+    def fmt_ts(path):
+        return time.strftime("%d-%b-%Y %H:%M", time.localtime(os.path.getmtime(path)))
+
+    STYLE = (
+        "body{font-family:monospace,monospace;background:#fff;color:#000;margin:10px}"
+        "a{color:#0000ee;text-decoration:underline}"
+        "h1{font-size:1.1em;margin:0.4em 0}"
+        "table{border-collapse:collapse}"
+        "td{padding:0 18px 0 0;white-space:nowrap}"
+    )
+
+    def page(rel, rows_html, title_disp):
+        return (
+            "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n"
+            "<title>Index of " + title_disp + "</title>\n"
+            "<style>" + STYLE + "</style>\n</head>\n<body>\n"
+            "<h1>Index of " + title_disp + "</h1>\n"
+            "<table>\n" + rows_html + "\n</table>\n</body>\n</html>\n"
         )
 
-    tmpl = string.Template(
-        """<!DOCTYPE html>
-<html lang="zh">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RustOSpkg - RustOS 软件包仓库</title>
-<style>
- body{font-family:system-ui,-apple-system,sans-serif;margin:2rem auto;max-width:52rem;padding:0 1rem;color:#222;line-height:1.5}
- h1{border-bottom:2px solid #3b6bc4;padding-bottom:.5rem;margin-bottom:.3rem}
- table{border-collapse:collapse;width:100%;margin-top:1rem}
- th,td{border:1px solid #ccc;padding:.45rem .6rem;text-align:left;vertical-align:top}
- th{background:#f0f2f8}
- .mono,code{font-family:ui-monospace,Menlo,monospace}
- a{color:#06c}
- .meta{color:#666;font-size:.9rem}
- footer{margin-top:2rem;color:#888;font-size:.85rem}
-</style>
-</head>
-<body>
-<h1>RustOSpkg <span class="meta">· RustOS 软件包仓库</span></h1>
-<p class="meta">共 $count 个包 · 索引生成于 $generated (UTC)<br>
-机器可读索引: <a href="index.json">index.json</a> · 终端用法: <code>rub update</code> / <code>rub upgrade</code></p>
-<table>
-<tr><th>包名</th><th>版本</th><th>说明</th><th>依赖</th><th>文件数</th></tr>
-$rows
-</table>
-<footer>更新: 放入/修改 <code>*.rub</code> 与 <code>pkgs/</code> 载荷后, 运行 <code>python3 gen-index.py</code> 重新生成本页与 index.json, 再提交推送.</footer>
-</body>
-</html>
-"""
-    )
-    page = tmpl.substitute(
-        count=str(index["count"]),
-        generated=index["generated"],
-        rows="\n".join(rows),
-    )
-    with open(os.path.join(repo, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(page)
+    n_html = 0
+    for dirpath, dirnames, filenames in os.walk(repo):
+        dirnames[:] = sorted(d for d in dirnames if d != ".git")
+        rel = os.path.relpath(dirpath, repo)
+        if rel == ".":
+            rel = ""
+        disp = "/" + (rel + "/" if rel else "")
+        rows = []
+        if rel:
+            rows.append("<tr><td><a href=\"../\">..</a></td><td></td><td></td></tr>")
+        for d in dirnames:
+            p = os.path.join(dirpath, d)
+            rows.append(
+                "<tr><td><a href=\"%s/\">%s/</a></td><td>%s</td><td>-</td></tr>"
+                % (d, d, fmt_ts(p))
+            )
+        for f in sorted(filenames):
+            p = os.path.join(dirpath, f)
+            rows.append(
+                "<tr><td><a href=\"%s\">%s</a></td><td>%s</td><td>%d</td></tr>"
+                % (f, f, fmt_ts(p), os.path.getsize(p))
+            )
+        with open(os.path.join(dirpath, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(page(rel, "\n".join(rows), disp))
+        n_html += 1
 
-    print("generated index.json + index.html (%d packages)" % len(entries))
+    print(
+        "generated index.json (%d packages) + %d directory pages"
+        % (len(entries), n_html)
+    )
 
 
 if __name__ == "__main__":
