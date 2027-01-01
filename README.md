@@ -1,5 +1,7 @@
 # RustOSpkg
 
+<https://pkg.aiit.us.ci>
+
 RustOS 软件包仓库 — 供终端里 `rub update` / `rub upgrade` 在线刷新与升级。
 
 ## 结构
